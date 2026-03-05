@@ -1,126 +1,124 @@
-body, html {
+* {
     margin: 0;
     padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background-color: #000;
-    font-family: 'Courier New', Courier, monospace;
-    color: #00ff00;
+    box-sizing: border-box;
 }
 
-/* Password Overlay */
-#password-overlay {
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Stage 1: Password Screen */
+#password-screen {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #000;
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
-    transition: opacity 1s ease-out;
+    background-color: #000;
+    z-index: 9999;
 }
 
-.password-box {
-    background: #000;
-    padding: 3rem;
-    border: 1px solid #00ff00;
+.password-container {
     text-align: center;
-    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
 }
 
-.password-box h2 {
-    margin-bottom: 2rem;
-    color: #00ff00;
-    letter-spacing: 2px;
-}
-
-.password-box input {
-    padding: 12px;
-    font-size: 1.2rem;
-    border: 1px solid #00ff00;
-    background: #000;
-    color: #00ff00;
+#password-input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #fff;
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 10px;
     outline: none;
     text-align: center;
+    width: 300px;
 }
 
-.password-box button {
-    margin-top: 1.5rem;
-    padding: 10px 25px;
-    font-size: 1.1rem;
-    background: transparent;
-    color: #00ff00;
-    border: 1px solid #00ff00;
+#submit-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    background-color: #fff;
+    color: #000;
+    border: none;
     cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
     transition: all 0.3s;
 }
 
-.password-box button:hover {
-    background: #00ff00;
-    color: #000;
+#submit-btn:hover {
+    background-color: #ccc;
 }
 
-/* Falling Numbers Canvas */
+/* Main Content Container */
+#main-content {
+    display: none; /* Shown after password entry */
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Stage 2: Matrix Background */
 #matrix-canvas {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
-    z-index: 0;
-    opacity: 0.6;
-}
-
-/* Content Layout */
-#content {
-    position: relative;
     width: 100%;
     height: 100%;
     z-index: 1;
 }
 
-.hidden {
-    display: none !important;
-}
-
-/* Morphing Text Effect (Blur/Contrast trick) */
-#text-container {
+/* Stage 2: Morphing Text Effect */
+#text-stage {
     position: absolute;
-    top: 15%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
     width: 100%;
     text-align: center;
-    /* The trick for smooth morphing */
-    filter: url(#threshold) blur(0.6px);
+    filter: url(#threshold); /* Apply SVG Gooey Filter */
+}
+
+#text-container {
+    width: 100%;
+    display: inline-block;
+    user-select: none;
 }
 
 #text1, #text2 {
     position: absolute;
-    width: 90%;
+    width: 100%;
+    left: 0;
+    font-size: 6vw; /* Dynamic text size */
+    font-weight: 700;
     display: inline-block;
-    font-size: 3.5rem;
-    font-weight: bold;
-    color: #fff;
-    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
-    user-select: none;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: normal;
-    word-wrap: break-word;
 }
 
-/* 3D Gallery */
-#gallery-container {
+/* Stage 3: 3D Gallery Container */
+#threejs-container {
     position: absolute;
-    top: 25%;
+    top: 0;
     left: 0;
     width: 100%;
-    height: 80%;
-    z-index: 5;
+    height: 100%;
+    z-index: 3;
+    display: none; /* Initially hidden, shown later */
 }
 
-/* SVG Filter for Morphing */
-svg {
-    display: none;
+/* SVG filter is hidden */
+#filters {
+    position: absolute;
+    visibility: hidden;
+    width: 0;
+    height: 0;
 }
