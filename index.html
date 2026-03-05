@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật!</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Password Overlay -->
+    <div id="password-overlay">
+        <div class="password-box">
+            <h2>Nhập mật khẩu</h2>
+            <input type="password" id="password-input" placeholder="Mật khẩu...">
+            <button onclick="checkPassword()">Xác nhận</button>
+        </div>
+    </div>
+
+    <!-- Background Canvas for Falling Numbers -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- SVG filter for morphing effect -->
+    <svg id="filters">
+        <defs>
+            <filter id="threshold">
+                <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0
+                                        0 1 0 0 0
+                                        0 0 1 0 0
+                                        0 0 0 255 -140" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Content Container -->
+    <div id="content" class="hidden">
+        <!-- Morphing Text Container -->
+        <div id="text-container">
+            <span id="text1"></span>
+            <span id="text2"></span>
+        </div>
+
+        <!-- 3D Gallery Container -->
+        <div id="gallery-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
