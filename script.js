@@ -5,15 +5,16 @@ const passInput = document.getElementById('password-input');
 const submitBtn = document.getElementById('submit-btn');
 const passwordScreen = document.getElementById('password-screen');
 const mainContent = document.getElementById('main-content');
+const birthdaySong = document.getElementById('birthday-song');
+const musicToggle = document.getElementById('music-toggle');
 
-// thay pass tại đây: 090211
 const correctPass = "090211";
 
 submitBtn.addEventListener('click', () => {
     if (passInput.value === correctPass) {
         startBirthdayWeb();
     } else {
-        alert("Sai mật khẩu rồi! Thử lại xem nào.");
+        alert("Mật khẩu chưa đúng rồi! Thử lại nhé.");
         passInput.value = "";
     }
 });
@@ -28,13 +29,26 @@ function startBirthdayWeb() {
     passwordScreen.style.display = 'none';
     mainContent.style.display = 'block';
 
-    // Initialize Effects
+    // Auto-play music (browser permitting)
+    birthdaySong.play().catch(e => console.log("Autoplay blocked, wait for user interaction."));
+
     initMatrixEffect();
     startMorphingText();
 }
 
+// Music toggle logic
+musicToggle.addEventListener('click', () => {
+    if (birthdaySong.paused) {
+        birthdaySong.play();
+        musicToggle.textContent = "🎵 Tắt Nhạc";
+    } else {
+        birthdaySong.pause();
+        musicToggle.textContent = "🎵 Bật Nhạc";
+    }
+});
+
 // ==========================================
-// 2. Dense Matrix Falling Numbers Effect
+// 2. Matrix Effect
 // ==========================================
 function initMatrixEffect() {
     const canvas = document.getElementById('matrix-canvas');
@@ -47,8 +61,8 @@ function initMatrixEffect() {
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    const chars = "0101010101"; // Dense falling numbers as in the video
-    const fontSize = 16;
+    const chars = "🎂🎈🎁✨🥳";
+    const fontSize = 20;
     const columns = Math.floor(canvas.width / fontSize);
     const drops = [];
     for (let i = 0; i < columns; i++) {
@@ -56,14 +70,14 @@ function initMatrixEffect() {
     }
 
     function draw() {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.fillStyle = "#0F0"; // Classic Matrix green
-        ctx.font = fontSize + "px monospace";
+        ctx.font = fontSize + "px Arial";
+        ctx.fillStyle = "#FFD700"; // Gold color for birthday theme
 
         for (let i = 0; i < drops.length; i++) {
-            const text = chars[Math.floor(Math.random() * chars.length)];
+            const text = Array.from(chars)[Math.floor(Math.random() * Array.from(chars).length)];
             ctx.fillText(text, i * fontSize, drops[i] * fontSize);
 
             if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
@@ -72,11 +86,11 @@ function initMatrixEffect() {
             drops[i]++;
         }
     }
-    setInterval(draw, 33);
+    setInterval(draw, 50);
 }
 
 // ==========================================
-// 3. Smooth Morphing Text (SVG Filter)
+// 3. Smooth Morphing Text
 // ==========================================
 const elts = {
     text1: document.getElementById("text1"),
@@ -95,7 +109,7 @@ const texts = [
     "CHÚA",
     "CỦA",
     "TỚ",
-    "..."
+    "🥳"
 ];
 
 const morphTime = 1.5;
@@ -179,18 +193,17 @@ function startMorphingText() {
 }
 
 // ==========================================
-// 4. High-Fidelity 3D Image Gallery (Three.js)
+// 4. Three.js Gallery
 // ==========================================
 function switchTo3DGallery() {
-    // Smooth transition: overlap for a bit
     document.getElementById("threejs-container").style.display = "block";
     initThreeJSGallery();
 
-    gsap.to("#text-stage", { opacity: 0, duration: 3, onComplete: () => {
+    gsap.to("#text-stage", { opacity: 0, duration: 2, onComplete: () => {
         document.getElementById("text-stage").style.display = "none";
     }});
 
-    gsap.to("#matrix-canvas", { opacity: 0.2, duration: 5 });
+    gsap.to("#matrix-canvas", { opacity: 0.1, duration: 4 });
 }
 
 function createTextTexture(text) {
@@ -198,9 +211,9 @@ function createTextTexture(text) {
     canvas.width = 512;
     canvas.height = 128;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.fillStyle = 'rgba(255, 215, 0, 0.8)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = 'Bold 60px Roboto';
+    ctx.font = 'Bold 50px Arial';
     ctx.fillStyle = 'black';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -222,15 +235,14 @@ function initThreeJSGallery() {
     const group = new THREE.Group();
     scene.add(group);
 
-    const totalImages = 50;
+    const totalImages = 40;
     for (let i = 0; i < totalImages; i++) {
         const containerGroup = new THREE.Group();
 
-        // Image Plane
         const imgMaterial = new THREE.MeshBasicMaterial({
             side: THREE.DoubleSide,
             transparent: true,
-            opacity: 0, // Fade in later
+            opacity: 0,
             color: 0x333333
         });
 
@@ -240,7 +252,6 @@ function initThreeJSGallery() {
             imgMaterial.needsUpdate = true;
             gsap.to(imgMaterial, { opacity: 1, duration: 1, delay: i * 0.1 });
         }, undefined, () => {
-            // Error: fallback to gray + fade in
             gsap.to(imgMaterial, { opacity: 1, duration: 1, delay: i * 0.1 });
         });
 
@@ -248,9 +259,8 @@ function initThreeJSGallery() {
         const imgMesh = new THREE.Mesh(imgGeo, imgMaterial);
         containerGroup.add(imgMesh);
 
-        // Text Label Plane (at bottom of image)
         const labelMaterial = new THREE.MeshBasicMaterial({
-            map: createTextTexture(`Ảnh ${i + 1}`),
+            map: createTextTexture(`Happy Birthday ✨`),
             transparent: true,
             side: THREE.DoubleSide
         });
@@ -260,10 +270,9 @@ function initThreeJSGallery() {
         labelMesh.position.z = 0.01;
         containerGroup.add(labelMesh);
 
-        // Position in vortex
-        const angle = i * 0.5;
-        const radius = 8 + Math.sin(i * 0.2) * 4;
-        const z = - (i * 4);
+        const angle = i * 0.6;
+        const radius = 10;
+        const z = - (i * 5);
 
         containerGroup.position.set(
             Math.cos(angle) * radius,
@@ -277,25 +286,18 @@ function initThreeJSGallery() {
 
     camera.position.z = 10;
 
-    // Movement animation
     function animate() {
         requestAnimationFrame(animate);
-
-        // Slow rotation of the entire group
-        group.rotation.z += 0.002;
-
-        // Move camera "forward" through the tunnel
-        camera.position.z -= 0.05;
-        if (camera.position.z < - (totalImages * 1.5)) {
-            camera.position.z = 10; // Loop back
+        group.rotation.z += 0.0015;
+        camera.position.z -= 0.08;
+        if (camera.position.z < - (totalImages * 5)) {
+            camera.position.z = 10;
         }
-
         renderer.render(scene, camera);
     }
 
     animate();
 
-    // Handle Resize
     window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();

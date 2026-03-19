@@ -22,46 +22,67 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #000;
+    background: radial-gradient(circle, #222 0%, #000 100%);
     z-index: 9999;
 }
 
 .password-container {
     text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.password-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: #ffd700;
+}
+
+.password-hint {
+    margin-bottom: 30px;
+    font-style: italic;
+    color: #aaa;
 }
 
 #password-input {
     background: transparent;
     border: none;
-    border-bottom: 2px solid #fff;
+    border-bottom: 2px solid #ffd700;
     color: #fff;
     font-size: 1.5rem;
     padding: 10px;
     outline: none;
     text-align: center;
-    width: 300px;
+    width: 250px;
 }
 
 #submit-btn {
     display: block;
-    margin: 20px auto 0;
-    padding: 10px 20px;
-    background-color: #fff;
+    margin: 30px auto 0;
+    padding: 12px 30px;
+    background-color: #ffd700;
     color: #000;
     border: none;
+    border-radius: 50px;
     cursor: pointer;
     font-weight: bold;
-    font-size: 1rem;
+    font-size: 1.1rem;
     transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
 }
 
 #submit-btn:hover {
-    background-color: #ccc;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
 }
 
 /* Main Content Container */
 #main-content {
-    display: none; /* Shown after password entry */
+    display: none;
     position: relative;
     width: 100%;
     height: 100vh;
@@ -77,6 +98,24 @@ body {
     z-index: 1;
 }
 
+/* Music Control */
+#music-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#music-toggle {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+
 /* Stage 2: Morphing Text Effect */
 #text-stage {
     position: absolute;
@@ -86,7 +125,7 @@ body {
     z-index: 2;
     width: 100%;
     text-align: center;
-    filter: url(#threshold); /* Apply SVG Gooey Filter */
+    filter: url(#threshold);
 }
 
 #text-container {
@@ -99,9 +138,11 @@ body {
     position: absolute;
     width: 100%;
     left: 0;
-    font-size: 6vw; /* Dynamic text size */
+    font-size: 8vw;
     font-weight: 700;
     display: inline-block;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
 /* Stage 3: 3D Gallery Container */
@@ -112,10 +153,9 @@ body {
     width: 100%;
     height: 100%;
     z-index: 3;
-    display: none; /* Initially hidden, shown later */
+    display: none;
 }
 
-/* SVG filter is hidden */
 #filters {
     position: absolute;
     visibility: hidden;
