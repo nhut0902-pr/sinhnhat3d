@@ -6,7 +6,7 @@
     <title>Chúc Mừng Sinh Nhật</title>
     <link rel="stylesheet" href="style.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <!-- Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <!-- GSAP for smooth animations -->
@@ -16,6 +16,8 @@
     <!-- Stage 1: Password -->
     <div id="password-screen" class="active">
         <div class="password-container">
+            <h1 class="password-title">🎂 Chúc Mừng Sinh Nhật 🎈</h1>
+            <p class="password-hint">Nhập mã bí mật để mở quà</p>
             <input type="password" id="password-input" placeholder="Nhập mật khẩu..." autofocus>
             <button id="submit-btn">Gửi</button>
         </div>
@@ -25,6 +27,14 @@
     <div id="main-content">
         <!-- Background Canvas for Matrix Effect -->
         <canvas id="matrix-canvas"></canvas>
+
+        <!-- Music Control -->
+        <div id="music-container">
+            <button id="music-toggle">🎵 Bật Nhạc</button>
+            <audio id="birthday-song" loop>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+        </div>
 
         <!-- Morphing Text Container -->
         <div id="text-stage">
