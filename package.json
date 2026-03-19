@@ -1,0 +1,12 @@
+{
+  "name": "birthday-web",
+  "version": "1.0.0",
+  "description": "3D Birthday Gallery",
+  "main": "index.js",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "scripts": {
+    "test": "playwright test"
+  }
+}

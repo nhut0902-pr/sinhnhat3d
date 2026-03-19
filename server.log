@@ -1,0 +1,93 @@
+127.0.0.1 - - [19/Mar/2026 07:04:42] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:14:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:14:27] "GET /script.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:14:27] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img1.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img3.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img7.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img4.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img5.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img2.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img6.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img8.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img10.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:14:51] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:14:51] "GET /assets/img9.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:16:53] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:16:53] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:16:53] "GET /script.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img6.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img3.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img2.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img4.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img5.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img1.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img7.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img9.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img10.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:17:16] "GET /assets/img8.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:19:24] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:19:24] "GET /script.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img3.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img5.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img2.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img1.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img7.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img6.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img4.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img8.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img10.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:19:47] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:19:47] "GET /assets/img9.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:20:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:20:59] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:20:59] "GET /script.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img2.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img4.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img5.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img1.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img7.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img6.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img3.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img8.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img9.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [19/Mar/2026 07:21:22] code 404, message File not found
+127.0.0.1 - - [19/Mar/2026 07:21:22] "GET /assets/img10.jpg HTTP/1.1" 404 -
